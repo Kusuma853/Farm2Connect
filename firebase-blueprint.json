@@ -1,0 +1,738 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Farm2Connect member profile containing private contact PII and immutable marketplace role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Full display name of the farmer, retailer, or administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Private verified account email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional private mobile number for harvest dispatch coordination."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["farmer", "retailer", "bulk_buyer"],
+          "description": "Self-selected marketplace role (Farmer, Retailer, or Restaurant / Bulk Buyer). Admin privileges are verified strictly via trusted server config and verified email."
+        },
+        "organizationName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Farm name, FPO collective, retail store, or restaurant name."
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Village or locality."
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "District name."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "District or city summary."
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Indian state."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional HTTPS avatar URL."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Admin-managed marketplace verification flag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp at registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile edit."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "CropListing": {
+      "title": "CropListing",
+      "description": "Fresh agricultural harvest lot published by a verified farmer for direct retail discovery and negotiation.",
+      "type": "object",
+      "properties": {
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the farmer who owns this crop listing."
+        },
+        "farmerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the farmer."
+        },
+        "farmName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Farm or FPO name."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Crop name (e.g., Heirloom Tomatoes)."
+        },
+        "variety": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Crop variety or cultivar."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Vegetables", "Grains", "Fruits", "Spices", "Pulses", "Oilseeds"],
+          "description": "Primary produce category."
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["A", "B", "C", "Grade A+", "Grade A", "Grade B+"],
+          "description": "Quality grade standard."
+        },
+        "pricePerKg": {
+          "type": "number",
+          "description": "Direct farm-gate asking price in INR per kg."
+        },
+        "pricePerQuintal": {
+          "type": "number",
+          "description": "Direct farm-gate asking price in INR per quintal (100 kg)."
+        },
+        "mandiBenchmarkPerKg": {
+          "type": "number",
+          "description": "Indicative regional mandi price benchmark in INR per kg."
+        },
+        "quantityTons": {
+          "type": "number",
+          "description": "Total available harvest weight in metric tons."
+        },
+        "quantityQuintals": {
+          "type": "number",
+          "description": "Total available harvest weight in quintals (1 quintal = 100 kg)."
+        },
+        "minOrderKg": {
+          "type": "number",
+          "description": "Minimum negotiable order weight in kg."
+        },
+        "harvestDate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Harvest date or timing label."
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Farm village or locality."
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Farm district."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Town, taluka, or district."
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Indian state."
+        },
+        "distanceKm": {
+          "type": "number",
+          "description": "Approximate corridor distance in kilometers."
+        },
+        "moistureOrBrix": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Quality spec such as Brix sweetness or moisture percentage."
+        },
+        "shelfLifeDays": {
+          "type": "number",
+          "description": "Expected shelf life in days."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Detailed harvest, grading, and packing description."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Optional crop photo HTTPS download URL from Firebase Storage or curated asset path."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft", "paused", "sold"],
+          "description": "Lifecycle visibility status of the listing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest modification."
+        }
+      },
+      "required": [
+        "farmerId",
+        "farmerName",
+        "farmName",
+        "name",
+        "variety",
+        "category",
+        "grade",
+        "pricePerKg",
+        "mandiBenchmarkPerKg",
+        "quantityTons",
+        "minOrderKg",
+        "harvestDate",
+        "location",
+        "state",
+        "moistureOrBrix",
+        "shelfLifeDays",
+        "description",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct two-party negotiation thread between one farmer and one retailer.",
+      "type": "object",
+      "properties": {
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "retailerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded two-element array [farmerId, retailerId] strictly verified against participant fields."
+        },
+        "cropListingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["farmerId", "retailerId", "participantIds", "cropListingId", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message belonging to a direct conversation. Strictly restricted to conversation participants.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Copied bounded 2-element participantIds mirroring parent conversation for secure list queries."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "senderId", "participantIds", "text", "createdAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Direct price and quantity negotiation offer sent by a retailer on a farmer crop listing.",
+      "type": "object",
+      "properties": {
+        "cropListingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "retailerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "retailerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "quantityKg": {
+          "type": "number"
+        },
+        "offeredPricePerKg": {
+          "type": "number"
+        },
+        "askingPricePerKg": {
+          "type": "number",
+          "description": "Original farmer asking price per kg captured at offer creation."
+        },
+        "totalValue": {
+          "type": "number"
+        },
+        "lastActionBy": {
+          "type": "string",
+          "enum": ["farmer", "retailer"],
+          "description": "Participant who submitted the latest offer or counteroffer."
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional parent conversation thread ID."
+        },
+        "pickupWindow": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "countered", "accepted", "rejected", "withdrawn"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cropListingId",
+        "cropName",
+        "farmerId",
+        "retailerId",
+        "retailerName",
+        "quantityKg",
+        "offeredPricePerKg",
+        "totalValue",
+        "pickupWindow",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Confirmed farm-to-market trade order generated from an accepted offer.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Human-readable order code (e.g., F2C-2026-AB12CD)."
+        },
+        "offerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropListingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "farmerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "farmerLocation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "retailerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "retailerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "retailerLocation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "quantityKg": {
+          "type": "number"
+        },
+        "agreedPricePerKg": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "pickupWindow": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fulfillmentType": {
+          "type": "string",
+          "enum": ["pickup", "delivery"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "scheduledTimeSlot": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "fulfillmentAddress": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "transporterName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "vehicleNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fulfillmentNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "farmerReviewed": {
+          "type": "boolean"
+        },
+        "retailerReviewed": {
+          "type": "boolean"
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dispatchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deliveredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancelledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "scheduled", "dispatched", "delivered", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "offerId",
+        "cropListingId",
+        "cropName",
+        "farmerId",
+        "retailerId",
+        "quantityKg",
+        "agreedPricePerKg",
+        "totalAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified trade rating and feedback linked to a completed order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropListingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reviewerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reviewerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reviewerRole": {
+          "type": "string",
+          "enum": ["farmer", "retailer", "bulk_buyer"]
+        },
+        "revieweeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "cropListingId", "reviewerId", "revieweeId", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Private user alert for offers, messages, orders, and listing events.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "type": {
+          "type": "string",
+          "enum": ["offer", "message", "order", "listing", "system"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "linkId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Account plan and billing tier record owned by a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["starter", "growth", "enterprise"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "trialing", "cancelled"]
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "annual"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "plan", "status", "billingCycle", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with role metadata and contact PII restricted to owner and admin."
+    },
+    "/cropListings/{listingId}": {
+      "schema": { "$ref": "#/entities/CropListing" },
+      "description": "Published and managed crop listings owned by farmers."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Two-party direct negotiation conversations."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Individual messages strictly scoped to authorized conversation participants."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Direct buyer-to-farmer negotiation offers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Confirmed farm-to-market trade orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Trade ratings and feedback linked to completed orders."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Private per-user notifications."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User plan subscription documents."
+    }
+  }
+}

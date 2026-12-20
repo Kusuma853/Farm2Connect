@@ -1,0 +1,6 @@
+{
+  "name": "Farm2Connect",
+  "description": "Direct farm-to-market agricultural marketplace connecting Indian farmers directly with retailers, eliminating middlemen through transparent pricing and direct negotiation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
